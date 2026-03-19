@@ -12,7 +12,7 @@ import CTAFinal from './components/CTAFinal'
 import Footer from './components/Footer'
 import WhatsAppSticky from './components/WhatsAppSticky'
 
-const WHATSAPP_URL = 'https://wa.me/573001234567?text=Hola%20Rycardo%2C%20quiero%20información%20sobre%20el%20servicio%20de%20diseño%20web'
+const WHATSAPP_URL = 'https://wa.me/573152358403?text=Hola%20Rycardo%2C%20quiero%20información%20sobre%20el%20servicio%20de%20diseño%20web'
 
 function App() {
   return (
