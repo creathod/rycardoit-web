@@ -1,0 +1,6 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+Disallow: /assets/
+
+Sitemap: https://rycardo.com/sitemap.xml

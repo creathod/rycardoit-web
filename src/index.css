@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* ========================================
+   BRUTALIST SIGNAL — Design System
+   Paleta: Papel #E8E4DD, Rojo Señal #E63B2E, Blanco Roto #F5F3EE, Negro #111111
+   ======================================== */
+
+@theme {
+  --color-papel: #E8E4DD;
+  --color-rojo: #E63B2E;
+  --color-blanco: #F5F3EE;
+  --color-negro: #111111;
+  --color-gris: #6B6B6B;
+  --color-borde: #D1CEC8;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-drama: 'DM Serif Display', serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+/* ---- Global ---- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-heading);
+  background-color: var(--color-papel);
+  color: var(--color-negro);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.5;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-papel);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-negro);
+  border-radius: 4px;
+}
+
+/* ---- Typography Scale ---- */
+.font-heading { font-family: var(--font-heading); }
+.font-drama { font-family: var(--font-drama); }
+.font-mono { font-family: var(--font-mono); }
+
+/* ---- Section Containers ---- */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding: 7rem 2.5rem;
+  }
+}
+
+/* ---- Button Styles ---- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  border: 2px solid transparent;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:hover {
+  transform: scale(1.03);
+  background-color: #c42f24;
+  box-shadow: 0 8px 30px rgba(230, 59, 46, 0.25);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background-color: transparent;
+  color: var(--color-negro);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  border: 2px solid var(--color-negro);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  transform: scale(1.03);
+  background-color: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+/* ---- Card Styles ---- */
+.card {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: 2rem;
+  padding: 2rem;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.12);
+  border-color: rgba(230, 59, 46, 0.2);
+}
+
+.card-dark {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--color-blanco);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2rem;
+  padding: 2rem;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-dark:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(230, 59, 46, 0.3);
+  transform: translateY(-4px);
+}
+
+/* ---- Icon Backgrounds (fixed opacity) ---- */
+.icon-bg-rojo {
+  background-color: rgba(230, 59, 46, 0.12);
+}
+.icon-bg-rojo-hover:hover {
+  background-color: #E63B2E;
+}
+.tag-rojo {
+  background-color: rgba(230, 59, 46, 0.12);
+  color: #E63B2E;
+}
+
+/* ---- Badge / Tag ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--color-borde);
+  border-radius: 2rem;
+  color: var(--color-gris);
+}
+
+/* ---- Pill Header ---- */
+.header-pill {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: rgba(245, 243, 238, 0.85);
+  border: 1px solid var(--color-borde);
+  border-radius: 3rem;
+  padding: 0.6rem 1rem;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.header-pill.scrolled {
+  background-color: rgba(245, 243, 238, 0.95);
+  box-shadow: 0 8px 32px rgba(17, 17, 17, 0.08);
+}
+
+.header-pill.hidden {
+  transform: translateX(-50%) translateY(-120%);
+}
+
+/* ---- Section Divider ---- */
+.section-dark {
+  background-color: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+/* ---- Accordion ---- */
+.accordion-item {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.accordion-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1.5rem 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-negro);
+  text-align: left;
+}
+
+.accordion-content {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.accordion-content.open {
+  max-height: 500px;
+}
+
+/* ---- WhatsApp Sticky ---- */
+.whatsapp-sticky {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 90;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+}
+
+.whatsapp-sticky:hover {
+  transform: scale(1.1);
+}
+
+/* ---- Status Dot ---- */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #25D366;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+  50% { opacity: 0.8; box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
+}
+
+/* ---- Utility ---- */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ---- Split Text Reveal ---- */
+.split-line {
+  overflow: hidden;
+  display: block;
+}
+.split-line-inner {
+  display: block;
+}
+
+/* ---- Parallax Section ---- */
+.parallax-bg {
+  will-change: transform;
+}
+
+/* ---- Magnetic Button ---- */
+.btn-magnetic {
+  position: relative;
+  overflow: hidden;
+}
+.btn-magnetic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.btn-magnetic:hover::before {
+  opacity: 1;
+}
+
+/* ---- Horizontal Scroll Cards ---- */
+.scroll-cards-track {
+  display: flex;
+  gap: 1.25rem;
+  will-change: transform;
+}
+
+/* ---- Marquee ---- */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  animation: marquee 20s linear infinite;
+  width: max-content;
+}
+
+/* ---- Counter animation ---- */
+.counter-value {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
